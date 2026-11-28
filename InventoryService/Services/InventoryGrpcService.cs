@@ -250,7 +250,6 @@ public sealed class InventoryGrpcService(InventoryCatalog catalog) : Inventory.I
     {
         ProductId = item.ProductId,
         Name = item.Name,
-        Sku = item.Sku,
         AvailableQuantity = item.AvailableQuantity
     };
 
