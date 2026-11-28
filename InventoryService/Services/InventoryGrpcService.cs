@@ -10,8 +10,11 @@ public sealed class InventoryGrpcService(InventoryCatalog catalog) : Inventory.I
     {
         EnsureProductId(request.ProductId);
 
-        var item = catalog.GetProduct(request.ProductId)
-            ?? throw ProductNotFound(request.ProductId);
+        var item = catalog.GetProduct(request.ProductId);
+        if (item is null)
+        {
+            return Task.FromResult(new Product { ProductId = request.ProductId });
+        }
 
         return Task.FromResult(ToProduct(item));
     }
