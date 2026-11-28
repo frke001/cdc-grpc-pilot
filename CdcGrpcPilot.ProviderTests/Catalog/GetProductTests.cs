@@ -25,7 +25,7 @@ public sealed class GetProductTests
         Assert.Equal("laptop-001", product.ProductId);
         Assert.Equal("Laptop Pro 14", product.Name);
         Assert.Equal("SKU-LAP-14", product.Sku);
-        Assert.Equal(8, product.AvailableQuantity);
+        Assert.Equal("8", product.AvailableQuantity);
     }
 
     [Fact]

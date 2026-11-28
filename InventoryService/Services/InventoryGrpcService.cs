@@ -251,7 +251,7 @@ public sealed class InventoryGrpcService(InventoryCatalog catalog) : Inventory.I
         ProductId = item.ProductId,
         Name = item.Name,
         Sku = item.Sku,
-        AvailableQuantity = item.AvailableQuantity
+        AvailableQuantity = item.AvailableQuantity.ToString()
     };
 
     private static void EnsureProductId(string productId)
