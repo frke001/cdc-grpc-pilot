@@ -40,10 +40,6 @@ public sealed class InventoryGrpcService(InventoryCatalog catalog) : Inventory.I
             throw new RpcException(new Status(StatusCode.InvalidArgument, "order_id is required."));
         }
 
-        if (request.Quantity <= 0)
-        {
-            throw new RpcException(new Status(StatusCode.InvalidArgument, "quantity must be greater than zero."));
-        }
 
         var result = catalog.Reserve(request.OrderId, request.ProductId, request.Quantity);
         if (!result.ProductExists)
