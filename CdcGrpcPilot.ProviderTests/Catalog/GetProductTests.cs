@@ -20,7 +20,7 @@ public sealed class GetProductTests
     public async Task GetProduct_KnownId_ReturnsCatalogFields()
     {
         var product = await GrpcAssert.Succeeds(
-            () => _client.GetProductAsync(new GetProductRequest { ProductId = "laptop-001" }).ResponseAsync);
+            () => _client.FetchProductAsync(new GetProductRequest { ProductId = "laptop-001" }).ResponseAsync);
 
         Assert.Equal("laptop-001", product.ProductId);
         Assert.Equal("Laptop Pro 14", product.Name);
@@ -33,7 +33,7 @@ public sealed class GetProductTests
     {
         await GrpcAssert.StatusCodeIs(
             StatusCode.NotFound,
-            () => _client.GetProductAsync(new GetProductRequest { ProductId = "unknown-product" }).ResponseAsync);
+            () => _client.FetchProductAsync(new GetProductRequest { ProductId = "unknown-product" }).ResponseAsync);
     }
 
     [Fact]
@@ -41,6 +41,6 @@ public sealed class GetProductTests
     {
         await GrpcAssert.StatusCodeIs(
             StatusCode.InvalidArgument,
-            () => _client.GetProductAsync(new GetProductRequest { ProductId = "" }).ResponseAsync);
+            () => _client.FetchProductAsync(new GetProductRequest { ProductId = "" }).ResponseAsync);
     }
 }

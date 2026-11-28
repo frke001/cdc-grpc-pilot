@@ -7,7 +7,7 @@ package inventory;
 // Each service compiles against its own copy of this file.
 service Inventory {
   // Unary
-  rpc GetProduct (GetProductRequest) returns (Product);
+  rpc FetchProduct (GetProductRequest) returns (Product);
   rpc GetProductStock (GetProductStockRequest) returns (GetProductStockReply);
   rpc ReserveStock (ReserveStockRequest) returns (ReserveStockReply);
   rpc ReleaseStock (ReleaseStockRequest) returns (ReleaseStockReply);

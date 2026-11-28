@@ -6,7 +6,7 @@ namespace InventoryService.Services;
 
 public sealed class InventoryGrpcService(InventoryCatalog catalog) : Inventory.InventoryBase
 {
-    public override Task<Product> GetProduct(GetProductRequest request, ServerCallContext context)
+    public override Task<Product> FetchProduct(GetProductRequest request, ServerCallContext context)
     {
         EnsureProductId(request.ProductId);
 
