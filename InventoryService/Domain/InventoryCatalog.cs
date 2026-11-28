@@ -61,13 +61,6 @@ public sealed class InventoryCatalog
                 return ReservationResult.NotFound(productId);
             }
 
-            if (item.AvailableQuantity < quantity)
-            {
-                return ReservationResult.Rejected(
-                    productId,
-                    item.AvailableQuantity,
-                    "Insufficient stock for the requested product.");
-            }
 
             item.AvailableQuantity -= quantity;
             var reservationId = Guid.NewGuid().ToString("n");
