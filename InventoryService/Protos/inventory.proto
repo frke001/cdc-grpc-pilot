@@ -28,7 +28,7 @@ message GetProductRequest {
 }
 
 message Product {
-  string product_id = 1;
+  string product_id = 5;
   string name = 2;
   string sku = 3;
   int32 available_quantity = 4;
