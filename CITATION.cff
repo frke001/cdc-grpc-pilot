@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+title: CdcGrpcPilot
+type: software
+authors:
+  - family-names: Djukic
+    given-names: Nemanja
+    affiliation: Faculty of Electrical Engineering, University of Banja Luka
+repository-code: https://github.com/frke001/cdc-grpc-pilot
+license: MIT
+url: https://github.com/frke001/cdc-grpc-pilot

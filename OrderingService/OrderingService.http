@@ -1,0 +1,61 @@
+@InventoryService = http://localhost:5100
+@OrderingService = http://localhost:5101
+
+### Catalog (server streaming collected into JSON)
+GET {{OrderingService}}/catalog
+
+### Product + stock (unary)
+GET {{OrderingService}}/products/laptop-001
+
+### Unknown product — expect 404 / gRPC NOT_FOUND
+GET {{OrderingService}}/products/missing-id
+
+### Place order (unary ReserveStock)
+POST {{OrderingService}}/orders
+Content-Type: application/json
+
+{
+  "orderId": "order-100",
+  "productId": "laptop-001",
+  "quantity": 1
+}
+
+### Insufficient stock — HTTP 422, success=false
+POST {{OrderingService}}/orders
+Content-Type: application/json
+
+{
+  "orderId": "order-oversell",
+  "productId": "dock-003",
+  "quantity": 40
+}
+
+### Watch stock (server streaming)
+GET {{OrderingService}}/products/laptop-001/watch?updateCount=3
+
+### Adjust stock (client streaming)
+POST {{OrderingService}}/stock/adjust
+Content-Type: application/json
+
+{
+  "adjustments": [
+    { "productId": "mouse-002", "delta": 5 },
+    { "productId": "keyboard-004", "delta": -1 }
+  ]
+}
+
+### Sync reservations (bidirectional streaming)
+POST {{OrderingService}}/reservations/sync
+Content-Type: application/json
+
+{
+  "events": [
+    {
+      "eventId": "evt-1",
+      "kind": "RESERVATION_EVENT_KIND_RESERVE",
+      "orderId": "order-sync",
+      "productId": "keyboard-004",
+      "quantity": 1
+    }
+  ]
+}

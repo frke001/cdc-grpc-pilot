@@ -1,0 +1,148 @@
+{
+  "consumer": "OrderingService",
+  "provider": "InventoryService",
+  "specVersion": "1.0",
+  "schema": {
+    "service": "inventory.Inventory",
+    "consumerProtoSha256": "9e5f816db18aca620e60454ad94b469c139a0be32801e9d36176f103e9d41b84"
+  },
+  "interactions": [
+    {
+      "description": "reserve more dock than available",
+      "rpc": "/inventory.Inventory/ReserveStock",
+      "request": {
+        "order_id": "order-cdc-oversell",
+        "product_id": "dock-003",
+        "quantity": 40
+      },
+      "expected": {
+        "status": "OK",
+        "response": {
+          "success": false,
+          "remaining_quantity": 3
+        }
+      }
+    },
+    {
+      "description": "get stock for unknown product",
+      "rpc": "/inventory.Inventory/GetProductStock",
+      "request": {
+        "product_id": "unknown-product"
+      },
+      "expected": {
+        "status": "NOT_FOUND"
+      }
+    },
+    {
+      "description": "release with empty reservation id",
+      "rpc": "/inventory.Inventory/ReleaseStock",
+      "request": {
+        "reservation_id": ""
+      },
+      "expected": {
+        "status": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "description": "reserve zero quantity",
+      "rpc": "/inventory.Inventory/ReserveStock",
+      "request": {
+        "order_id": "order-cdc-invalid",
+        "product_id": "dock-003",
+        "quantity": 0
+      },
+      "expected": {
+        "status": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "description": "reserve one mouse",
+      "rpc": "/inventory.Inventory/ReserveStock",
+      "request": {
+        "order_id": "order-cdc-ok",
+        "product_id": "mouse-002",
+        "quantity": 1
+      },
+      "expected": {
+        "status": "OK",
+        "response": {
+          "success": true,
+          "remaining_quantity": 24
+        }
+      }
+    },
+    {
+      "description": "get product with empty id",
+      "rpc": "/inventory.Inventory/GetProduct",
+      "request": {
+        "product_id": ""
+      },
+      "expected": {
+        "status": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "description": "reserve unknown product",
+      "rpc": "/inventory.Inventory/ReserveStock",
+      "request": {
+        "order_id": "order-cdc-missing",
+        "product_id": "unknown-product",
+        "quantity": 1
+      },
+      "expected": {
+        "status": "NOT_FOUND"
+      }
+    },
+    {
+      "description": "get unknown product",
+      "rpc": "/inventory.Inventory/GetProduct",
+      "request": {
+        "product_id": "unknown-product"
+      },
+      "expected": {
+        "status": "NOT_FOUND"
+      }
+    },
+    {
+      "description": "get stock for known laptop",
+      "rpc": "/inventory.Inventory/GetProductStock",
+      "request": {
+        "product_id": "laptop-001"
+      },
+      "expected": {
+        "status": "OK",
+        "response": {
+          "product_id": "laptop-001",
+          "product_name": "Laptop Pro 14",
+          "available_quantity": 8
+        }
+      }
+    },
+    {
+      "description": "get known laptop",
+      "rpc": "/inventory.Inventory/GetProduct",
+      "request": {
+        "product_id": "laptop-001"
+      },
+      "expected": {
+        "status": "OK",
+        "response": {
+          "product_id": "laptop-001",
+          "name": "Laptop Pro 14",
+          "sku": "SKU-LAP-14",
+          "available_quantity": 8
+        }
+      }
+    },
+    {
+      "description": "release unknown reservation",
+      "rpc": "/inventory.Inventory/ReleaseStock",
+      "request": {
+        "reservation_id": "does-not-exist"
+      },
+      "expected": {
+        "status": "NOT_FOUND"
+      }
+    }
+  ]
+}

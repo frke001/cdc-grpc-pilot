@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="LICENSE" />
+    <File Path="CITATION.cff" />
+    <File Path="RESULTS.md" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="InventoryService/InventoryService.csproj" />
+  <Project Path="OrderingService/OrderingService.csproj" />
+  <Project Path="CdcGrpcPilot.ProviderTests/CdcGrpcPilot.ProviderTests.csproj" />
+  <Project Path="CdcGrpcPilot.Cdc/CdcGrpcPilot.Cdc.csproj" />
+  <Project Path="CdcGrpcPilot.ContractTests/CdcGrpcPilot.ContractTests.csproj" />
+  <Project Path="CdcGrpcPilot.ProviderVerificationTests/CdcGrpcPilot.ProviderVerificationTests.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+services:
+  inventory:
+    build:
+      context: ./InventoryService
+    ports:
+      - "5100:5100"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Kestrel__Endpoints__Grpc__Url: http://0.0.0.0:5100
+
+  ordering:
+    build:
+      context: ./OrderingService
+    ports:
+      - "5101:5101"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5101
+      Inventory__Address: http://inventory:5100
+    depends_on:
+      - inventory

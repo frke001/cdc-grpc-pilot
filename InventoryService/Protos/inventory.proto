@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+option csharp_namespace = "CdcGrpcPilot.Inventory.Contracts";
+
+package inventory;
+
+// Each service compiles against its own copy of this file.
+service Inventory {
+  // Unary
+  rpc GetProduct (GetProductRequest) returns (Product);
+  rpc GetProductStock (GetProductStockRequest) returns (GetProductStockReply);
+  rpc ReserveStock (ReserveStockRequest) returns (ReserveStockReply);
+  rpc ReleaseStock (ReleaseStockRequest) returns (ReleaseStockReply);
+
+  // Server streaming
+  rpc ListProducts (ListProductsRequest) returns (stream Product);
+  rpc WatchStock (WatchStockRequest) returns (stream StockUpdate);
+
+  // Client streaming
+  rpc AdjustStock (stream StockAdjustment) returns (AdjustStockReply);
+
+  // Bidirectional streaming
+  rpc SyncReservations (stream ReservationEvent) returns (stream ReservationAck);
+}
+
+message GetProductRequest {
+  string product_id = 1;
+}
+
+message Product {
+  string product_id = 1;
+  string name = 2;
+  string sku = 3;
+  int32 available_quantity = 4;
+}
+
+message GetProductStockRequest {
+  string product_id = 1;
+}
+
+message GetProductStockReply {
+  string product_id = 1;
+  string product_name = 2;
+  int32 available_quantity = 3;
+}
+
+message ReserveStockRequest {
+  string order_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+
+message ReserveStockReply {
+  bool success = 1;
+  string reservation_id = 2;
+  string reason = 3;
+  int32 remaining_quantity = 4;
+}
+
+message ReleaseStockRequest {
+  string reservation_id = 1;
+}
+
+message ReleaseStockReply {
+  bool released = 1;
+  string product_id = 2;
+  int32 remaining_quantity = 3;
+}
+
+message ListProductsRequest {
+}
+
+message WatchStockRequest {
+  string product_id = 1;
+  int32 update_count = 2;
+}
+
+message StockUpdate {
+  string product_id = 1;
+  int32 available_quantity = 2;
+  int32 sequence = 3;
+}
+
+message StockAdjustment {
+  string product_id = 1;
+  int32 delta = 2;
+}
+
+message AdjustStockReply {
+  int32 applied_count = 1;
+  int32 rejected_count = 2;
+  string last_error = 3;
+}
+
+enum ReservationEventKind {
+  RESERVATION_EVENT_KIND_UNSPECIFIED = 0;
+  RESERVATION_EVENT_KIND_RESERVE = 1;
+  RESERVATION_EVENT_KIND_RELEASE = 2;
+}
+
+message ReservationEvent {
+  string event_id = 1;
+  ReservationEventKind kind = 2;
+  string order_id = 3;
+  string product_id = 4;
+  int32 quantity = 5;
+  string reservation_id = 6;
+}
+
+message ReservationAck {
+  string event_id = 1;
+  bool accepted = 2;
+  string message = 3;
+  string reservation_id = 4;
+}
