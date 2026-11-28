@@ -32,6 +32,7 @@ message Product {
   string name = 2;
   string sku = 3;
   int32 available_quantity = 4;
+  string warehouse = 5;
 }
 
 message GetProductStockRequest {
