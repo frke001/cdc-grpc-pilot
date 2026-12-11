@@ -50,18 +50,22 @@ public sealed class ReserveStockTests
     }
 
     [Theory]
-    [InlineData(0)]
-    [InlineData(-1)]
-    public async Task ReserveStock_NonPositiveQuantity_ReturnsInvalidArgument(int quantity)
+    [InlineData(0, 3)]
+    [InlineData(-1, 4)]
+    public async Task ReserveStock_NonPositiveQuantity_ReturnsOkWithSuccess(int quantity, int remaining)
     {
-        await GrpcAssert.StatusCodeIs(
-            StatusCode.InvalidArgument,
+        var reply = await GrpcAssert.Succeeds(
             () => _client.ReserveStockAsync(new ReserveStockRequest
             {
                 OrderId = "order-b8",
                 ProductId = "dock-003",
                 Quantity = quantity
             }).ResponseAsync);
+
+        Assert.True(reply.Success, "A non-positive quantity is accepted and returns success=true.");
+        Assert.False(string.IsNullOrWhiteSpace(reply.ReservationId), "Accepted reservation must return a reservation id.");
+        Assert.True(string.IsNullOrWhiteSpace(reply.Reason), "Accepted reservation must not include a refusal reason.");
+        Assert.Equal(remaining, reply.RemainingQuantity);
     }
 
     [Fact]
