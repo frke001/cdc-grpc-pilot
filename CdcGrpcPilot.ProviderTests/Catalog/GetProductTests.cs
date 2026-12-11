@@ -29,11 +29,15 @@ public sealed class GetProductTests
     }
 
     [Fact]
-    public async Task GetProduct_UnknownId_ReturnsNotFound()
+    public async Task GetProduct_UnknownId_ReturnsOkWithEmptyProduct()
     {
-        await GrpcAssert.StatusCodeIs(
-            StatusCode.NotFound,
+        var product = await GrpcAssert.Succeeds(
             () => _client.GetProductAsync(new GetProductRequest { ProductId = "unknown-product" }).ResponseAsync);
+
+        Assert.Equal("unknown-product", product.ProductId);
+        Assert.Equal("", product.Name);
+        Assert.Equal("", product.Sku);
+        Assert.Equal(0, product.AvailableQuantity);
     }
 
     [Fact]
