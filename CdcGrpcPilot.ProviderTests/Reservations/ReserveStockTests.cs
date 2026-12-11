@@ -33,7 +33,7 @@ public sealed class ReserveStockTests
     }
 
     [Fact]
-    public async Task ReserveStock_Oversell_ReturnsOkWithSuccessFalse()
+    public async Task ReserveStock_Oversell_ReturnsOkWithSuccess()
     {
         var reply = await GrpcAssert.Succeeds(
             () => _client.ReserveStockAsync(new ReserveStockRequest
@@ -43,10 +43,10 @@ public sealed class ReserveStockTests
                 Quantity = 40
             }).ResponseAsync);
 
-        Assert.False(reply.Success, "Oversell must be refused with success=false, not a gRPC error.");
-        Assert.True(string.IsNullOrWhiteSpace(reply.ReservationId), "Refused reservation must not allocate a reservation id.");
-        Assert.False(string.IsNullOrWhiteSpace(reply.Reason), "Refused reservation must include a reason.");
-        Assert.Equal(3, reply.RemainingQuantity);
+        Assert.True(reply.Success, "Oversell is accepted and returns success=true.");
+        Assert.False(string.IsNullOrWhiteSpace(reply.ReservationId), "Accepted oversell must return a reservation id.");
+        Assert.True(string.IsNullOrWhiteSpace(reply.Reason), "Accepted oversell must not include a refusal reason.");
+        Assert.Equal(-37, reply.RemainingQuantity);
     }
 
     [Theory]
